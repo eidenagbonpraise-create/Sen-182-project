@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Blockchain Transaction</title>
+</head>
+<body>
+
+    <h2>Send Transaction</h2>
+
+    <input type="text" id="sender" placeholder="Sender ID">
+    <input type="text" id="recipient" placeholder="Recipient ID">
+    <button onclick="sendTransaction()">Send & Mine</button>
+
+    <h3>Result:</h3>g
+    <div id="result"></div>
+
+<script>
+function sendTransaction() {
+    const sender = document.getElementById("sender").value;
+    const recipient = document.getElementById("recipient").value;
+
+    fetch("http://localhost:3000/mine", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ sender, recipient })
+    })
+    .then(response => response.json())
+    .then(data => {
+        document.getElementById("result").innerHTML = `
+            <p><strong>Nonce:</strong> ${data.nonce}</p>
+            <p><strong>Sender:</strong> ${data.sender}</p>
+            <p><strong>Recipient:</strong> ${data.recipient}</p>
+            <p><strong>Message:</strong> ${data.message}</p>
+            
+        `;
+    })
+    .catch(error => console.error(error));
+}
+</script>
+
+</body>
+</html>
